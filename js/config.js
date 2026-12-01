@@ -334,14 +334,14 @@ We're happy to share this special milestone with you, and it would mean so much 
       {
         title: "GCash QR Code",
         description: "Scan this QR code to send your gift through GCash.",
-        qrImage: "",
+        qrImage: "images/registry-gcash.jpeg",
         qrAlt: "Vincent and Cynah GCash QR code",
         qrPlaceholder: "Add GCash QR Code",
       },
       {
         title: "Bank QR Code",
         description: "Scan this QR code to send your gift through our bank.",
-        qrImage: "",
+        qrImage: "images/registry-bdo.jpeg",
         qrAlt: "Vincent and Cynah bank QR code",
         qrPlaceholder: "Add Bank QR Code",
       },

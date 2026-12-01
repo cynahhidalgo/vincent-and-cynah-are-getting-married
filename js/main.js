@@ -899,7 +899,7 @@
       form.querySelector('[data-rsvp-field="name"]') || form.elements.namedItem("name");
     const submitButton = form.querySelector('[type="submit"]');
     const guestStorageName = normalizeGuestName(nameField?.value) || "guest";
-    const submissionKey = `vincent-cynah-rsvp-submitted-v3:${guestStorageName}`;
+    const submissionKey = `vincent-cynah-rsvp-submitted-v4:${guestStorageName}`;
     const submittedMessage =
       "Your RSVP has already been submitted. Thank you — we have saved your response and cannot wait to celebrate with you!";
     const showSubmittedState = () => {
