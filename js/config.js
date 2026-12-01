@@ -43,13 +43,13 @@ window.WEDDING_CONFIG = {
     eyebrow: "You're invited",
     title: "Welcome to our celebration",
     inviteLine: "You are warmly invited",
-    dateLine: "February 12, 2027 · 1:00 PM",
-    ceremonyLine: "1:00 PM · Ceremony · Episcopal Church, Pico, La Trinidad",
-    receptionLine: "Reception Follows at Paulino's Event Hall and Cafe",
-    ceremonyTime: "1:00 PM",
-    ceremonyVenue: "Episcopal Church, Pico, La Trinidad",
+    dateLine: "February 12, 2027 · 12:30 PM",
+    ceremonyLine: "12:30 PM · Ceremony · Cathedral of the Resurrection, Baguio City",
+    receptionLine: "Reception Follows at Hotel Supreme Mall & Events, Tifanny Hall",
+    ceremonyTime: "12:30 PM",
+    ceremonyVenue: "Cathedral of the Resurrection, Baguio City",
     receptionTime: "4:00 PM",
-    receptionVenue: "Paulino's Event Hall and Cafe",
+    receptionVenue: "Hotel Supreme Mall & Events, Tifanny Hall",
     subline: "Tap to enter our celebration.",
     rsvpLine: "You are invited!",
     cta: "Tap to see more details",
@@ -60,32 +60,32 @@ window.WEDDING_CONFIG = {
   },
 
   venue: {
-    name: "Paulino's Event Hall and Cafe",
-    area: "Upper Lamtang",
+    name: "Hotel Supreme Mall & Events, Tifanny Hall",
+    area: "Magsaysay, Baguio City",
     time: "Four o'clock in the afternoon",
     year: "2027",
   },
 
   inviteLine:
-    "Request the honour of your presence at their wedding celebration among the gardens of Upper Lamtang.",
+    "Request the honour of your presence at their wedding celebration in Baguio City.",
 
   storyIntro:
-    `Vincent and I first met in college. We were in the same school, sharing the same activities, research projects, competitions, and even our final projects. Back then, we had no idea that all those little moments together would eventually lead to something more.
+    `We first met in college. We were in the same school, sharing the same activities, research projects, competitions, and even final projects. Little did we know that all those moments together would eventually lead to something more.
 
 As time went by, we discovered how much we had in common. Simple things became part of our everyday lives — eating out, having long conversations, going on motorcycle rides around Baguio, and simply enjoying each other's company.
 
-Somewhere along the way, those ordinary moments became something special. We realized how much we enjoyed being together, from our endless talks and spontaneous adventures to the travels we planned and the dreams we started building together.
+Somewhere along the way, those ordinary moments became something special. From endless talks and spontaneous adventures to the travels we planned and dreams we started building together, our friendship slowly blossomed into love.
 
-Looking back, we never imagined that a college friendship would turn into a lifetime of love and partnership. And now, after 7 years of growing, learning, and making memories together, we're excited to begin our next chapter as husband and wife.
+Looking back, we never imagined that a college friendship would turn into a lifetime of love and partnership. After seven years of growing, learning, and making memories together, we're excited to begin our next chapter as husband and wife.
 
-We are happy to share this special milestone with you, and it would mean so much to have you celebrate with us as we say I DO!`,
+We're happy to share this special milestone with you, and it would mean so much to have you celebrate with us as we say, "I DO!"`,
 
   storyTimeline: [
     {
       era: "May 2019",
       place: "Baguio City",
       title: "Our Story",
-      text: "It all started in college. We were classmates, became colleagues, and eventually good friends. We shared the same dreams, laughter, and memories, never knowing we'd one day become each other's forever. After graduation, friendship turned into love, and the rest is our story.",
+      text: "We first met in college. We were in the same school, sharing the same activities, research projects, competitions, and even final projects. Little did we know that all those moments together would eventually lead to something more.\n\nAs time went by, we discovered how much we had in common. Simple things became part of our everyday lives; eating out, having long conversations, going on motorcycle rides around Baguio, and simply enjoying each other's company.\n\nSomewhere along the way, those ordinary moments became something special. From endless talks and spontaneous adventures to the travels we planned and dreams we started building together, our friendship slowly blossomed into love.",
       images: [
         {
           src: "images/sun-moon-lake-taiwan-2.webp",
@@ -105,7 +105,7 @@ We are happy to share this special milestone with you, and it would mean so much
       era: "December 2025",
       place: "Sun Moon Lake, Nantou, Taiwan",
       title: "The proposal",
-      text: "A beautiful moment at Sun Moon Lake, Taiwan, where forever began with one question and one unforgettable YES.",
+      text: "Then came the proposal — a beautiful moment at Sun Moon Lake, Taiwan, where he asked one simple question, and she gave one unforgettable \"YES!\" It was the moment their forever began.",
       photoInterval: 700,
       photoFade: 220,
       images: [
@@ -145,9 +145,9 @@ We are happy to share this special milestone with you, and it would mean so much
     },
     {
       era: "February 2027",
-      place: "Paulino's Event Hall and Cafe",
+      place: "Baguio City",
       title: "Forever begins",
-      text: "Now we gather the people we love most at Paulino's Event Hall and Cafe to make it official. Bring your dancing shoes and a tissue or two.",
+      text: "Looking back, we never imagined that a college friendship would turn into a lifetime of love and partnership. After seven years of growing, learning, and making memories together, we're excited to begin our next chapter as husband and wife.\n\nWe're happy to share this special milestone with you, and it would mean so much to have you celebrate with us as we say, \"I DO!\"",
       photoInterval: 700,
       photoFade: 220,
       images: [
@@ -178,15 +178,15 @@ We are happy to share this special milestone with you, and it would mean so much
 
   ceremony: {
     label: "",
-    title: "Ceremony starts at 1:00 PM",
-    subtitle: "Holy Guardian Angels Parish (Episcopal Church)",
-    image: "images/ceremony.jpeg",
-    imageAlt: "Ceremony at Holy Guardian Angels Parish",
+    title: "Ceremony starts at 12:30 PM",
+    subtitle: "Cathedral of the Resurrection, Magsaysay, Baguio",
+    image: "images/ceremony-cathedral.jpg",
+    imageAlt: "Ceremony at Cathedral of the Resurrection",
     bullets: [
-      "Pico, La Trinidad",
+      "Baguio City",
     ],
     linkLabel: "View Map Location",
-    linkTarget: "https://maps.app.goo.gl/BCfGbU2PHK1PRWM27",
+    linkTarget: "https://maps.app.goo.gl/jKHSmCAKwuBqvpuS8",
     linkAsButton: true,
     linkButtonStyle: "outline",
     linkExternal: true,
@@ -195,14 +195,14 @@ We are happy to share this special milestone with you, and it would mean so much
   reception: {
     label: "",
     title: "Reception follows at",
-    subtitle: "Paulino's Event Hall and Cafe",
+    subtitle: "Hotel Supreme Mall & Events, Tifanny Hall",
     image: "images/reception.jpeg",
-    imageAlt: "Reception at Paulino's Event Hall and Cafe",
+    imageAlt: "Reception at Hotel Supreme Mall & Events, Tifanny Hall",
     bullets: [
-      "Upper Lamtang, La Trinidad, Benguet",
+      "Baguio City",
     ],
     linkLabel: "View Map Location",
-    linkTarget: "https://maps.app.goo.gl/8WwXo5oCvhQvdLA69",
+    linkTarget: "https://maps.app.goo.gl/LMtspTRk34h1jm3r5",
     linkAsButton: true,
     linkButtonStyle: "outline",
     linkExternal: true,
@@ -212,9 +212,9 @@ We are happy to share this special milestone with you, and it would mean so much
     "Garden formal — think soft linens, florals, and burgundy accents. Evenings in the mountains turn cool; bring a wrap.",
 
   program: [
-    { time: "12:30 pm", title: "Guest arrival", note: "Holy Guardian Angels Parish" },
-    { time: "1:00 pm", title: "Church ceremony", note: "Pico, La Trinidad" },
-    { time: "4:00 pm", title: "Reception & cocktails", note: "Paulino's Event Hall and Cafe" },
+    { time: "12:00 pm", title: "Guest arrival", note: "Cathedral of the Resurrection" },
+    { time: "12:30 pm", title: "Church ceremony", note: "Magsaysay, Baguio City" },
+    { time: "4:00 pm", title: "Reception & cocktails", note: "Hotel Supreme Mall & Events, Tifanny Hall" },
     { time: "6:30 pm", title: "Dinner", note: "" },
     { time: "8:30 pm", title: "Dancing", note: "Until late" },
   ],
@@ -351,7 +351,7 @@ We are happy to share this special milestone with you, and it would mean so much
   sharing: {
     slug: "vincent-and-cynah",
     title: "Vincent & Cynah — February 12, 2027",
-    description: "Join us for our wedding celebration at Paulino's Event Hall and Cafe, Upper Lamtang.",
+    description: "Join us for our wedding celebration at Hotel Supreme Mall & Events, Tifanny Hall in Baguio City.",
   },
 
   couplePhoto: "images/placeholder.svg",
@@ -409,49 +409,36 @@ We are happy to share this special milestone with you, and it would mean so much
   whereToStay: {
     title: "Where to Stay",
     note:
-      "While we wish we could accommodate everyone, we're unable to provide lodging for our guests. However, we've listed a few nearby transient homes and accommodations for your reference. If you plan to stay overnight, we kindly encourage you to book early, as our wedding falls during the peak season of Panagbenga and the Strawberry Festival, when accommodations are often in high demand. We hope this helps make your visit more convenient!",
+      "While we wish we could accommodate everyone, we're unable to provide lodging for our guests. However, we've listed a nearby hotel for your reference. If you plan to stay overnight, we kindly encourage you to book early, as our wedding falls during the peak season of Panagbenga and the Strawberry Festival, when accommodations are often in high demand. We hope this helps make your visit more convenient!",
     suggestedCheckIn: "2027-02-11",
     suggestedCheckOut: "2027-02-13",
     places: [
       {
-        name: "Balay Ni Thong",
-        type: "Transient | House",
-        note: "Clean, spacious, and comfortable transient rooms in a peaceful mountain setting.",
-        distance: "4 min drive from Paulino's Event Hall and Cafe",
+        name: "Hotel Supreme",
+        type: "Hotel",
+        note: "A convenient Baguio City stay with comfortable rooms, on-site dining, and easy access to our reception venue.",
+        distance: "Reception venue · 113 Magsaysay Avenue, Baguio City",
         priceHint: "",
-        image: "images/stay-balay-ni-thong.jpg",
-        featured: false,
+        image: "images/stay-hotel-supreme.jpg",
+        featured: true,
         coupleStaying: false,
-        facebookUrl: "https://www.facebook.com/1103744956155097",
-        mapUrl:
-          "https://www.google.com/maps/dir/?api=1&destination=CHR2%2B747%2C%20Pico%20Lamtang%20Road%2C%20La%20Trinidad%2C%20Benguet",
-      },
-      {
-        name: "Woodlands Guest House",
-        type: "Transient | House",
-        note: "A peaceful nature-inspired guest house with cozy rooms and beautiful mountain views.",
-        distance: "8 min drive from Paulino's Event Hall and Cafe",
-        priceHint: "",
-        image: "images/stay-woodlands-guest-house.jpg",
-        featured: false,
-        coupleStaying: false,
-        facebookUrl: "https://www.facebook.com/766003489936640",
-        mapUrl:
-          "https://www.google.com/maps/dir/?api=1&destination=16.442065%2C120.557933",
+        bookingUrl: "https://hotelsupreme.com.ph/",
+        bookingLabel: "View Hotel",
+        mapUrl: "https://maps.app.goo.gl/M6Q9odZjxbgiPYcU9",
       },
     ],
   },
 
   travel: {
-    heading: "Paulino's Event Hall and Cafe sits in Upper Lamtang, La Trinidad — about 15 minutes from Baguio City. Make a weekend of it.",
-    venueLine: "Paulino's Event Hall and Cafe, Upper Lamtang, La Trinidad, Benguet",
-    note: "Parking on site. We recommend arriving early for the garden ceremony.",
+    heading: "Hotel Supreme is conveniently located along Magsaysay Avenue in Baguio City.",
+    venueLine: "Hotel Supreme Mall & Events, Tifanny Hall, Magsaysay, Baguio City",
+    note: "Parking is available on site. We recommend arriving early.",
   },
 
   map: {
-    caption: "Paulino's Event Hall and Cafe · Upper Lamtang",
+    caption: "Hotel Supreme Mall & Events · Magsaysay, Baguio City",
     embedUrl:
-      "https://www.openstreetmap.org/export/embed.html?bbox=120.575%2C16.435%2C120.605%2C16.465&layer=mapnik&marker=16.45%2C120.59",
-    linkUrl: "https://maps.google.com/?q=Paulino%27s+Event+Hall+and+Cafe+Upper+Lamtang+La+Trinidad+Benguet",
+      "https://www.openstreetmap.org/export/embed.html?bbox=120.5848%2C16.4187%2C120.6048%2C16.4387&layer=mapnik&marker=16.428719%2C120.5947899",
+    linkUrl: "https://maps.app.goo.gl/M6Q9odZjxbgiPYcU9",
   },
 };

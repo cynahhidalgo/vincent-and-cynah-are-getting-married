@@ -434,6 +434,18 @@ body.rosas-welcome-page {
   gap: 0.65rem;
 }
 
+.welcome-guest-lookup__example {
+  margin: 0.5rem 0 0;
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 0.62rem;
+  line-height: 1.45;
+  color: rgba(248, 238, 232, 0.44);
+}
+
+.welcome-guest-lookup__example span {
+  color: rgba(227, 201, 141, 0.58);
+}
+
 .welcome-guest-lookup input {
   min-width: 0;
   padding: 0.72rem 0.7rem;

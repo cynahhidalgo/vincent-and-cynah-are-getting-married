@@ -745,13 +745,13 @@ body.rosas-inspired::before {
 
 /* Details */
 .rosas-inspired .detail-cards {
-  gap: clamp(1.2rem, 4vw, 2.5rem);
+  gap: clamp(0.75rem, 2vw, 1.25rem);
   margin-bottom: 0;
 }
 
 .rosas-inspired .details-section {
-  padding-top: clamp(2.5rem, 6vw, 4rem);
-  padding-bottom: clamp(2rem, 5vw, 3rem);
+  padding-top: clamp(1.75rem, 4vw, 2.75rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .rosas-inspired .detail-card {
@@ -771,7 +771,7 @@ body.rosas-inspired::before {
 }
 
 .rosas-inspired .detail-card-body {
-  padding: 2.2rem;
+  padding: 1.35rem 1.5rem 1.5rem;
 }
 
 .rosas-inspired .detail-card .label,
@@ -780,25 +780,33 @@ body.rosas-inspired::before {
 }
 
 .rosas-inspired .detail-card h3 {
-  font-size: 2.4rem;
+  font-size: clamp(1.6rem, 3vw, 2rem);
   font-weight: 400;
   color: var(--gold-100);
+  margin-bottom: 0.2rem;
 }
 
 .rosas-inspired .detail-card .subtitle {
-  font-size: clamp(1.2rem, 2vw, 1.5rem);
-  line-height: 1.35;
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  line-height: 1.25;
+  margin-bottom: 0.45rem;
   color: var(--rose-200);
 }
 
 .rosas-inspired #reception-card .subtitle {
-  font-size: clamp(1.45rem, 2.5vw, 1.8rem);
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
 }
 
 .rosas-inspired .detail-card li {
   margin-bottom: 0;
-  font-size: 0.88rem;
-  line-height: 1.4;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.rosas-inspired .detail-card .detail-card-btn {
+  margin-top: 0.75rem;
+  padding: 0.68rem 1rem;
+  font-size: 0.62rem;
 }
 
 .rosas-inspired .detail-icon {
@@ -1409,6 +1417,23 @@ body.gallery-lightbox-open {
   color: var(--gold-700);
 }
 
+.rosas-inspired .rsvp-guest-policy {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(112, 38, 58, 0.14);
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.rosas-inspired .rsvp-guest-policy p {
+  margin: 0 0 0.7rem;
+}
+
+.rosas-inspired .rsvp-guest-policy p:last-child {
+  margin-bottom: 0;
+}
+
 /* Gift registry */
 .rosas-inspired .registry-grid {
   display: grid;
@@ -1668,7 +1693,21 @@ body.gallery-lightbox-open {
   }
 
   .rosas-inspired .detail-card-body {
-    padding: 1.6rem;
+    padding: 1rem 1.1rem 1.1rem;
+  }
+
+  .rosas-inspired .detail-card-media {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
+  .rosas-inspired .detail-card h3 {
+    font-size: clamp(1.35rem, 6vw, 1.7rem);
+  }
+
+  .rosas-inspired .detail-card .subtitle,
+  .rosas-inspired #reception-card .subtitle {
+    font-size: 0.95rem;
   }
 
   .rosas-inspired .seating-form {

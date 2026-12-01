@@ -1422,6 +1422,10 @@ body.everly {
   text-align: left;
 }
 
+.story-slide-copy > p:not(.timeline-era) {
+  white-space: pre-line;
+}
+
 .story-slideshow-controls {
   display: flex;
   align-items: center;

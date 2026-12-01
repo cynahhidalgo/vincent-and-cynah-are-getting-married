@@ -850,7 +850,12 @@
       summary.innerHTML = `
         <p class="seating-result-label">Welcome, ${escapeHtml(guest.name)}</p>
         <h3>${reservedSeats} reserved ${seatWord}</h3>
-        <p>We have reserved the number of seats shown for your invitation. Please confirm your attendance and list the companion names included in your allocation.</p>`;
+        <p>We have reserved the number of seats shown for your invitation. Please confirm your attendance and list the companion names included in your allocation.</p>
+        <div class="rsvp-guest-policy">
+          <p>Kindly respect the number of seats allotted in your invitation. We cannot accommodate additional guests or <strong>PLUS ONES</strong> beyond your allocation, as our staff will strictly follow the confirmed guest list.</p>
+          <p>As much as we love children, we kindly request that you refrain from bringing kids, as we wish to keep the celebration intimate and reserved for our immediate family and invited adult guests.</p>
+          <p>Thank you for your understanding and respect for our wishes. We truly appreciate it!</p>
+        </div>`;
       summary.classList.add("is-found");
       summary.hidden = false;
     }
@@ -1237,6 +1242,17 @@
   function initMomentsVideoMusicPause() {
     const iframe = document.getElementById("moments-video-frame");
     if (!iframe) return;
+
+    if (!iframe.src.includes("youtube")) {
+      window.addEventListener("blur", () => {
+        window.setTimeout(() => {
+          if (document.activeElement === iframe) {
+            stopBackgroundMusicForVideo();
+          }
+        }, 0);
+      });
+      return;
+    }
 
     loadYouTubeIframeApi().then(() => {
       if (!window.YT?.Player) return;
