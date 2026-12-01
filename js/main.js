@@ -895,18 +895,29 @@
     const success = $("#rsvp-success");
     const verifiedGuest = $("#rsvp-verified-guest");
     if (!form) return;
-    const submissionKey = "vincent-cynah-rsvp-submitted-v2";
+    const nameField =
+      form.querySelector('[data-rsvp-field="name"]') || form.elements.namedItem("name");
+    const submitButton = form.querySelector('[type="submit"]');
+    const guestStorageName = normalizeGuestName(nameField?.value) || "guest";
+    const submissionKey = `vincent-cynah-rsvp-submitted-v3:${guestStorageName}`;
     const submittedMessage =
       "Your RSVP has already been submitted. Thank you — we have saved your response and cannot wait to celebrate with you!";
+    const showSubmittedState = () => {
+      form.hidden = false;
+      form.classList.add("is-submitted");
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "RSVP Submitted";
+      }
+      if (success) {
+        success.textContent = submittedMessage;
+        success.hidden = false;
+      }
+    };
 
     try {
       if (localStorage.getItem(submissionKey)) {
-        form.hidden = true;
-        if (verifiedGuest) verifiedGuest.hidden = true;
-        if (success) {
-          success.textContent = submittedMessage;
-          success.hidden = false;
-        }
+        showSubmittedState();
         return;
       }
     } catch (_) {
@@ -950,10 +961,7 @@
       }
 
       if (form.dataset.googleConnected === "true") {
-        const nameField =
-          form.querySelector('[data-rsvp-field="name"]') || form.elements.namedItem("name");
         const responseFrame = document.querySelector('iframe[name="google-form-response-frame"]');
-        const submitButton = form.querySelector('[type="submit"]');
         const originalButtonText = submitButton?.textContent || "Send RSVP";
         let completed = false;
 
@@ -971,13 +979,7 @@
           } catch (_) {
             /* Submission still succeeds if browser storage is unavailable. */
           }
-          form.hidden = true;
-          if (verifiedGuest) verifiedGuest.hidden = true;
-          if (success) {
-            success.textContent = submittedMessage;
-            success.hidden = false;
-          }
-          form.reset();
+          showSubmittedState();
         };
 
         if (submitButton) {

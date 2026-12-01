@@ -1282,6 +1282,14 @@ body.gallery-lightbox-open {
   border-bottom-style: dashed;
 }
 
+.rosas-inspired .rsvp-form.is-submitted .btn[type="submit"] {
+  cursor: not-allowed;
+  color: rgba(38, 12, 21, 0.72);
+  background: rgba(196, 165, 116, 0.55);
+  box-shadow: none;
+  opacity: 0.78;
+}
+
 .rosas-inspired .rsvp-companion-note {
   font-family: var(--serif);
   font-size: 0.95rem;
