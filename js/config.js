@@ -24,7 +24,7 @@ window.WEDDING_CONFIG = {
   },
   partner1: "Vincent",
   partner2: "Cynah",
-  hashtag: "VINCEbewareofwarningCYNs",
+  hashtag: "JustOnceCYNAHlifetimewithVINCENT",
 
   weddingDateTime: "2027-02-12T13:00:00+08:00",
   dateDisplay: "Friday, February 12 · 2027",
@@ -43,10 +43,10 @@ window.WEDDING_CONFIG = {
     eyebrow: "You're invited",
     title: "Welcome to our celebration",
     inviteLine: "You are warmly invited",
-    dateLine: "February 12, 2027 · 12:30 PM",
-    ceremonyLine: "12:30 PM · Ceremony · Cathedral of the Resurrection, Baguio City",
+    dateLine: "February 12, 2027 · 1:00 PM",
+    ceremonyLine: "1:00 PM · Ceremony · Cathedral of the Resurrection, Baguio City",
     receptionLine: "Reception Follows at Hotel Supreme Mall & Events, Tifanny Hall",
-    ceremonyTime: "12:30 PM",
+    ceremonyTime: "1:00 PM",
     ceremonyVenue: "Cathedral of the Resurrection, Baguio City",
     receptionTime: "4:00 PM",
     receptionVenue: "Hotel Supreme Mall & Events, Tifanny Hall",
@@ -178,13 +178,11 @@ We're happy to share this special milestone with you, and it would mean so much 
 
   ceremony: {
     label: "",
-    title: "Ceremony starts at 12:30 PM",
+    title: "Ceremony starts at 1:00 PM",
     subtitle: "Cathedral of the Resurrection, Magsaysay, Baguio",
-    image: "images/ceremony-cathedral.jpg",
+    image: "images/ceremony-cathedral-enhanced.jpg",
     imageAlt: "Ceremony at Cathedral of the Resurrection",
-    bullets: [
-      "Baguio City",
-    ],
+    bullets: [],
     linkLabel: "View Map Location",
     linkTarget: "https://maps.app.goo.gl/jKHSmCAKwuBqvpuS8",
     linkAsButton: true,
@@ -195,12 +193,10 @@ We're happy to share this special milestone with you, and it would mean so much 
   reception: {
     label: "",
     title: "Reception follows at",
-    subtitle: "Hotel Supreme Mall & Events, Tifanny Hall",
+    subtitle: "Hotel Supreme Mall & Events - Tifanny Hall, Baguio City",
     image: "images/reception.jpeg",
     imageAlt: "Reception at Hotel Supreme Mall & Events, Tifanny Hall",
-    bullets: [
-      "Baguio City",
-    ],
+    bullets: [],
     linkLabel: "View Map Location",
     linkTarget: "https://maps.app.goo.gl/LMtspTRk34h1jm3r5",
     linkAsButton: true,
@@ -212,8 +208,8 @@ We're happy to share this special milestone with you, and it would mean so much 
     "Garden formal — think soft linens, florals, and burgundy accents. Evenings in the mountains turn cool; bring a wrap.",
 
   program: [
-    { time: "12:00 pm", title: "Guest arrival", note: "Cathedral of the Resurrection" },
-    { time: "12:30 pm", title: "Church ceremony", note: "Magsaysay, Baguio City" },
+    { time: "12:30 pm", title: "Guest arrival", note: "Cathedral of the Resurrection" },
+    { time: "1:00 pm", title: "Church ceremony", note: "Magsaysay, Baguio City" },
     { time: "4:00 pm", title: "Reception & cocktails", note: "Hotel Supreme Mall & Events, Tifanny Hall" },
     { time: "6:30 pm", title: "Dinner", note: "" },
     { time: "8:30 pm", title: "Dancing", note: "Until late" },
@@ -246,35 +242,23 @@ We're happy to share this special milestone with you, and it would mean so much 
     intro:
       "View the formal invitation pages containing the complete list of our wedding entourage.",
     motifTitle: "Color Motif",
-    motif: [
-      { name: "Burgundy", color: "#800020" },
-      { name: "Dusty Pink", color: "#d8a7ad" },
-      { name: "Maroon", color: "#57001f" },
-      { name: "Champagne", color: "#e8d5b7" },
-      { name: "Pine Green", color: "#244735" },
-      { name: "Natural Pine Wood", color: "#b58b60" },
-      { name: "White · Reserved for the Bride", color: "#fffaf6" },
-    ],
+    motif: [],
     images: [
       {
-        src: "images/entourage-page-1.jpg",
+        src: "images/entourage-page-1.jpg?v=2",
         alt: "Formal invitation entourage page 1",
-        caption: "Entourage page 1",
       },
       {
-        src: "images/entourage-page-2.jpg",
+        src: "images/entourage-page-2.jpg?v=2",
         alt: "Formal invitation entourage page 2",
-        caption: "Entourage page 2",
       },
       {
-        src: "images/placeholder.svg",
+        src: "images/entourage-page-3.jpg",
         alt: "Formal invitation entourage page 3",
-        caption: "Entourage page 3",
       },
       {
-        src: "images/placeholder.svg",
+        src: "images/entourage-page-4.jpg",
         alt: "Formal invitation entourage page 4",
-        caption: "Entourage page 4",
       },
     ],
   },
@@ -333,14 +317,14 @@ We're happy to share this special milestone with you, and it would mean so much 
     items: [
       {
         title: "GCash QR Code",
-        description: "Scan this QR code to send your gift through GCash.",
+        description: "",
         qrImage: "images/registry-gcash.jpeg",
         qrAlt: "Vincent and Cynah GCash QR code",
         qrPlaceholder: "Add GCash QR Code",
       },
       {
         title: "Bank QR Code",
-        description: "Scan this QR code to send your gift through our bank.",
+        description: "",
         qrImage: "images/registry-bdo.jpeg",
         qrAlt: "Vincent and Cynah bank QR code",
         qrPlaceholder: "Add Bank QR Code",

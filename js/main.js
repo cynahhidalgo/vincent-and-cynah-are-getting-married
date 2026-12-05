@@ -89,20 +89,22 @@
       heroBg.style.backgroundImage = `url("${imgSrc(cfg.images.hero)}")`;
     }
 
-    renderStorySlideshow(cfg.storyTimeline);
-    renderDetailCards(cfg.ceremony, cfg.reception);
-    renderProgram(cfg.program);
-    renderEntourageInvitation(cfg.entourageInvitation);
-    renderGallery(cfg.images?.gallery);
-    applyFeatureVisibility(cfg.features);
-    applyGuestbookAvailability(cfg.guestbook);
-    applySeatingAvailability(cfg.seating);
-    initGuestbook(cfg.guestbook);
-    initSeatingLookup(cfg.seating);
-    renderGiftRegistry(cfg.giftRegistry);
-    setupGoogleForm(cfg.googleFormUrl, cfg.googleFormEntries, cfg.googleFormMeta);
-    applyVerifiedGuestToRsvp(readVerifiedGuest());
-    initRsvpForm();
+    if (!document.body.classList.contains("home-page")) {
+      renderStorySlideshow(cfg.storyTimeline);
+      renderDetailCards(cfg.ceremony, cfg.reception);
+      renderProgram(cfg.program);
+      renderEntourageInvitation(cfg.entourageInvitation);
+      renderGallery(cfg.images?.gallery);
+      applyFeatureVisibility(cfg.features);
+      applyGuestbookAvailability(cfg.guestbook);
+      applySeatingAvailability(cfg.seating);
+      initGuestbook(cfg.guestbook);
+      initSeatingLookup(cfg.seating);
+      renderGiftRegistry(cfg.giftRegistry);
+      setupGoogleForm(cfg.googleFormUrl, cfg.googleFormEntries, cfg.googleFormMeta);
+      applyVerifiedGuestToRsvp(readVerifiedGuest());
+      initRsvpForm();
+    }
     initHeaderScroll();
     initMobileMenu();
     initScrollSpy();
@@ -748,6 +750,9 @@
       const article = document.createElement("article");
       article.className = "registry-card";
       const label = item.linkLabel || "View registry";
+      const description = item.description
+        ? `<p>${escapeHtml(item.description)}</p>`
+        : "";
       const qrCode = item.qrImage
         ? `<a class="registry-qr" href="${escapeHtml(imgSrc(item.qrImage))}" target="_blank" rel="noopener" aria-label="Open ${escapeHtml(item.qrAlt || item.title || "QR code")} full size">
             <img src="${escapeHtml(imgSrc(item.qrImage))}" alt="${escapeHtml(item.qrAlt || item.title || "Gift QR code")}" loading="lazy" />
@@ -762,7 +767,7 @@
       article.innerHTML = `
         <span class="registry-number">${String(index + 1).padStart(2, "0")}</span>
         <h3>${escapeHtml(item.title || "Registry")}</h3>
-        <p>${escapeHtml(item.description || "")}</p>
+        ${description}
         ${qrCode}
         ${action}`;
       grid.appendChild(article);
@@ -848,7 +853,7 @@
 
     if (summary) {
       summary.innerHTML = `
-        <p class="seating-result-label">Welcome, ${escapeHtml(guest.name)}</p>
+        <p class="seating-result-label">Hello, ${escapeHtml(guest.name)}</p>
         <h3>${reservedSeats} reserved ${seatWord}</h3>
         <p>We have reserved the number of seats shown for your invitation. Please confirm your attendance and list the companion names included in your allocation.</p>
         <div class="rsvp-guest-policy">
@@ -1084,17 +1089,27 @@
     const music = cfg?.heroMusic;
     const section = document.getElementById("hero");
     const host = document.getElementById("hero-music-host");
-    const btn = document.getElementById("hero-music-btn");
-    if (!music || !section || !btn) return;
-
-    window.addEventListener("pagehide", stopBackgroundMusicForVideo, { once: true });
+    let btn = document.getElementById("hero-music-btn");
+    if (!music) return;
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hero-music-btn";
+      btn.id = "hero-music-btn";
+      btn.hidden = true;
+      btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-label", "Turn on wedding music");
+      btn.title = "Wedding music";
+      btn.textContent = "♫";
+      document.body.appendChild(btn);
+    }
 
     if (music.audio) {
       initLocalHeroMusic(music, section, btn);
       return;
     }
 
-    if (!music.youtube || prefersReducedMotion || !host) return;
+    if (!section || !music.youtube || prefersReducedMotion || !host) return;
     const videoId = youtubeIdFromUrl(music.youtube);
     if (!videoId || videoId.length !== 11) return;
 
@@ -1160,13 +1175,56 @@
   }
 
   function initLocalHeroMusic(music, section, btn) {
+    const enabledKey = "vincent-cynah-music-enabled";
+    const positionKey = "vincent-cynah-music-position";
     const audio = new Audio(encodeURI(music.audio));
     audio.loop = music.loop !== false;
     audio.preload = "metadata";
+    const targetVolume = Math.min(1, Math.max(0, Number(music.volume) || 1));
+    let volumeFrame = 0;
     let enabled = music.autoplay === true;
+    let savedPosition = 0;
+    try {
+      const savedEnabled = sessionStorage.getItem(enabledKey);
+      if (savedEnabled !== null) enabled = savedEnabled === "true";
+      savedPosition = Number(sessionStorage.getItem(positionKey)) || 0;
+    } catch (_) {
+      /* Session storage may be unavailable in private contexts. */
+    }
+    audio.addEventListener("loadedmetadata", () => {
+      if (savedPosition > 0 && Number.isFinite(audio.duration)) {
+        audio.currentTime = Math.min(savedPosition, Math.max(0, audio.duration - 0.1));
+      }
+    }, { once: true });
     let heroVisible = true;
 
     btn.hidden = false;
+
+    function fadeVolume(to, duration = 450, onComplete) {
+      window.cancelAnimationFrame(volumeFrame);
+      const from = audio.volume;
+      const startedAt = performance.now();
+      const step = (now) => {
+        const progress = Math.min(1, (now - startedAt) / duration);
+        const eased = progress * (2 - progress);
+        audio.volume = from + (to - from) * eased;
+        if (progress < 1) {
+          volumeFrame = window.requestAnimationFrame(step);
+        } else {
+          onComplete?.();
+        }
+      };
+      volumeFrame = window.requestAnimationFrame(step);
+    }
+
+    function saveMusicState() {
+      try {
+        sessionStorage.setItem(enabledKey, String(enabled));
+        sessionStorage.setItem(positionKey, String(audio.currentTime || 0));
+      } catch (_) {
+        /* Session storage may be unavailable in private contexts. */
+      }
+    }
 
     function updateButton() {
       btn.setAttribute("aria-pressed", String(enabled));
@@ -1176,23 +1234,42 @@
     localHeroMusicController = {
       stop() {
         enabled = false;
+        window.cancelAnimationFrame(volumeFrame);
         audio.pause();
+        audio.volume = 0;
+        try {
+          sessionStorage.setItem(enabledKey, "false");
+          sessionStorage.setItem(positionKey, String(audio.currentTime || 0));
+        } catch (_) {
+          /* Session storage may be unavailable in private contexts. */
+        }
         updateButton();
       },
     };
 
     function playIfAllowed() {
       if (!enabled || (!heroVisible && music.pauseWhenLeave !== false)) return;
-      audio.play().catch(() => {
-        /* Browsers may wait for the guest's first interaction before allowing audio. */
-      });
+      audio.play()
+        .then(() => fadeVolume(targetVolume))
+        .catch(() => {
+          /* Browsers may wait for the guest's first interaction before allowing audio. */
+        });
     }
 
     btn.addEventListener("click", () => {
       enabled = !enabled;
+      try {
+        sessionStorage.setItem(enabledKey, String(enabled));
+      } catch (_) {
+        /* Session storage may be unavailable in private contexts. */
+      }
       updateButton();
-      if (enabled) playIfAllowed();
-      else audio.pause();
+      if (enabled) {
+        audio.volume = 0;
+        playIfAllowed();
+      } else {
+        fadeVolume(0, 300, () => audio.pause());
+      }
     });
 
     audio.addEventListener("ended", () => {
@@ -1201,17 +1278,56 @@
       updateButton();
     });
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        heroVisible = entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.2);
-        if (heroVisible) playIfAllowed();
-        else if (music.pauseWhenLeave !== false) audio.pause();
-      },
-      { threshold: [0, 0.2, 0.5] }
-    );
-    observer.observe(section);
+    if (section) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          heroVisible = entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.2);
+          if (heroVisible) playIfAllowed();
+          else if (music.pauseWhenLeave !== false) audio.pause();
+        },
+        { threshold: [0, 0.2, 0.5] }
+      );
+      observer.observe(section);
+    }
     updateButton();
+    if (enabled) audio.volume = 0;
     playIfAllowed();
+
+    window.addEventListener("pagehide", () => {
+      saveMusicState();
+      audio.pause();
+    });
+
+    document.addEventListener("click", (event) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) return;
+
+      const link = event.target.closest("a[href]");
+      if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+
+      const destination = new URL(link.href, window.location.href);
+      const sameDocument =
+        destination.pathname === window.location.pathname &&
+        destination.search === window.location.search;
+      if (
+        destination.origin !== window.location.origin ||
+        sameDocument ||
+        !enabled ||
+        audio.paused
+      ) return;
+
+      event.preventDefault();
+      fadeVolume(0, 400, () => {
+        saveMusicState();
+        window.location.assign(destination.href);
+      });
+    });
 
     const resumeAfterBlockedAutoplay = () => {
       if (enabled && (heroVisible || music.pauseWhenLeave === false) && audio.paused) {

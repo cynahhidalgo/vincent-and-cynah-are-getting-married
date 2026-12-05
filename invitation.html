@@ -13,12 +13,12 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/everly.css?v=17" />
-    <link rel="stylesheet" href="css/rosas-inspired.css?v=82" />
+    <link rel="stylesheet" href="css/rosas-inspired.css?v=93" />
   </head>
-  <body class="everly rosas-inspired">
-    <a class="skip-link" href="#story">Skip to invitation</a>
+  <body class="everly rosas-inspired home-page">
+    <a class="skip-link" href="#hero">Skip to invitation</a>
     <header class="site-header" id="header">
-      <a class="header-chip" href="#top">
+      <a class="header-chip" href="invitation.html">
         <span class="header-chip-names">
           <span data-field="partner1">Vincent</span> & <span data-field="partner2">Cynah</span>
         </span>
@@ -37,14 +37,13 @@
         <span class="header-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>Menu</span>
       </button>
-      <nav class="header-nav" id="header-nav" aria-label="Sections">
-        <a href="#story">Story</a>
-        <a href="#details">Details</a>
-        <a href="#sponsors">Our Entourage</a>
-        <a href="#gallery" title="Moments Before I Do">Before &quot;I do&quot;</a>
-        <a href="#rsvp">RSVP</a>
-        <a href="#guestbook" data-guestbook-link hidden>Guestbook</a>
-        <a href="#registry">Registry</a>
+      <nav class="header-nav" id="header-nav" aria-label="Pages">
+        <a href="story.html">Story</a>
+        <a href="details.html">Details</a>
+        <a href="entourage.html">Our Entourage</a>
+        <a href="before-i-do.html" title="Moments Before I Do">Before &quot;I Do&quot;</a>
+        <a href="rsvp.html">RSVP</a>
+        <a href="registry.html">Registry</a>
       </nav>
     </header>
 
@@ -99,14 +98,11 @@
           <div class="detail-cards">
             <article class="detail-card detail-card--has-media" id="ceremony-card">
               <div class="detail-card-media">
-                <img src="images/ceremony-cathedral.jpg" alt="Ceremony at Cathedral of the Resurrection" loading="lazy" />
+                <img src="images/ceremony-cathedral-enhanced.jpg" alt="Ceremony at Cathedral of the Resurrection" loading="lazy" />
               </div>
               <div class="detail-card-body">
                 <h3>Ceremony</h3>
                 <p class="subtitle">Cathedral of the Resurrection, Magsaysay, Baguio</p>
-                <ul>
-                  <li>Baguio City</li>
-                </ul>
                 <a
                   class="btn btn-outline detail-card-btn"
                   href="https://maps.app.goo.gl/jKHSmCAKwuBqvpuS8"
@@ -121,10 +117,7 @@
               </div>
               <div class="detail-card-body">
                 <h3>Reception</h3>
-                <p class="subtitle">Hotel Supreme Mall &amp; Events, Tifanny Hall</p>
-                <ul>
-                  <li>Baguio City</li>
-                </ul>
+                <p class="subtitle">Hotel Supreme Mall &amp; Events - Tifanny Hall, Baguio City</p>
                 <a
                   class="btn btn-outline detail-card-btn"
                   href="https://maps.app.goo.gl/LMtspTRk34h1jm3r5"
@@ -140,10 +133,6 @@
       <section class="section section-muted" id="sponsors">
         <div class="container">
           <h2 class="section-title" data-field="entourageTitle">Our Entourage</h2>
-          <p class="section-sub" data-field="entourageIntro">
-            View the formal invitation pages containing the complete list of our wedding entourage.
-          </p>
-          <div class="entourage-motif" id="entourage-motif" aria-label="Wedding color motif"></div>
           <div
             class="entourage-invitation-grid"
             id="entourage-invitation-grid"
@@ -160,10 +149,10 @@
             <iframe
               id="moments-video-frame"
               class="moments-video-frame"
-              src="https://drive.google.com/file/d/1kGJKhSERjOD9dvWgQQJXHLfgFEWmdE4p/preview"
+              src="https://www.youtube-nocookie.com/embed/4hr55p7qb3s?playsinline=1&amp;rel=0&amp;enablejsapi=1"
               title="Vincent and Cynah wedding video"
               loading="lazy"
-              allow="autoplay; encrypted-media; fullscreen"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerpolicy="strict-origin-when-cross-origin"
               allowfullscreen
             ></iframe>
@@ -299,7 +288,7 @@
 
     </main>
 
-    <a class="floating-rsvp-button" href="#rsvp" aria-label="Will you be there? Go to RSVP">
+    <a class="floating-rsvp-button" href="rsvp.html" aria-label="Will you be there? Go to RSVP">
       <span aria-hidden="true">♥</span>
       <strong>Will you be there?</strong>
       <small>RSVP</small>
@@ -320,8 +309,8 @@
       <p><span data-field="partner1-footer">Vincent</span> & <span data-field="partner2-footer">Cynah</span></p>
     </footer>
 
-    <script src="js/config.js?v=127"></script>
-    <script src="js/main.js?v=60"></script>
+    <script src="js/config.js?v=135"></script>
+    <script src="js/main.js?v=65"></script>
     <script>
       (function () {
         var daysEl = document.getElementById("cd-days");
