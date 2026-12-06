@@ -1292,6 +1292,14 @@ body.gallery-lightbox-open {
     var(--paper);
 }
 
+.rosas-inspired.section-page #rsvp .section-title {
+  color: var(--rose-850);
+}
+
+.rosas-inspired.section-page #rsvp .section-sub {
+  color: #5d454a;
+}
+
 .rosas-inspired .rsvp-guest-note {
   max-width: 39rem;
   margin: -0.25rem auto 2rem;
@@ -1737,6 +1745,11 @@ body.gallery-lightbox-open {
 }
 
 @media (max-width: 768px) {
+  body.rosas-inspired {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
   .rosas-inspired .site-header {
     min-height: 4rem;
     padding: 0.55rem 1rem;
@@ -1792,6 +1805,116 @@ body.gallery-lightbox-open {
   .rosas-inspired .section-page-main > .section {
     min-height: auto;
     padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .rosas-inspired.section-page .container {
+    width: min(100% - 2rem, 42rem);
+  }
+
+  .rosas-inspired.section-page .section-title {
+    max-width: 100%;
+    font-size: clamp(2.15rem, 10vw, 3.4rem);
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .rosas-inspired.section-page .section-sub {
+    max-width: 36rem;
+    margin-inline: auto;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .rosas-inspired.home-page .hero {
+    min-height: 100svh;
+    padding: 5.5rem 1rem 2rem;
+  }
+
+  .rosas-inspired.home-page .hero-inner {
+    width: 100%;
+    padding: clamp(2rem, 9vw, 3rem) 1rem;
+  }
+
+  .rosas-inspired .countdown {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .rosas-inspired .countdown div {
+    min-width: 0;
+    padding: 0.8rem 0.2rem;
+  }
+
+  .rosas-inspired .countdown span {
+    font-size: clamp(1.35rem, 7vw, 2rem);
+  }
+
+  .rosas-inspired.section-page #story {
+    padding: 2rem 0 1.5rem;
+    overflow-x: hidden;
+  }
+
+  .rosas-inspired.section-page #story .container {
+    width: min(100% - 2rem, 42rem);
+  }
+
+  .rosas-inspired.section-page #story .section-title {
+    max-width: 18ch;
+    margin-inline: auto;
+    font-size: clamp(2rem, 9vw, 3rem);
+    line-height: 1.02;
+    overflow-wrap: anywhere;
+  }
+
+  .rosas-inspired.section-page .story-slideshow {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding-inline: 1rem;
+  }
+
+  .rosas-inspired.section-page .story-slide {
+    align-content: start;
+    align-items: start;
+    gap: 1.25rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .rosas-inspired.section-page .story-slide-copy {
+    width: 100%;
+    text-align: center;
+  }
+
+  .rosas-inspired.section-page .story-slide-copy .timeline-era {
+    margin-bottom: 0.4rem;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    letter-spacing: 0.12em;
+  }
+
+  .rosas-inspired.section-page .story-slide-copy h3 {
+    margin-bottom: 0.7rem;
+    font-size: clamp(2rem, 10vw, 2.75rem);
+    line-height: 1;
+  }
+
+  .rosas-inspired.section-page .story-slide-copy > p:not(.timeline-era) {
+    max-width: 35rem;
+    margin-inline: auto;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    text-align: left;
+  }
+
+  .rosas-inspired.section-page .story-slideshow-controls {
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .rosas-inspired.section-page .story-slideshow-btn {
+    width: 2.6rem;
+    height: 2.6rem;
   }
 
   .rosas-inspired .hero-inner {
@@ -1819,6 +1942,16 @@ body.gallery-lightbox-open {
     padding: 1rem 1.1rem 1.1rem;
   }
 
+  .rosas-inspired .detail-cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .rosas-inspired .detail-card {
+    width: 100%;
+    min-width: 0;
+  }
+
   .rosas-inspired .detail-card-media {
     aspect-ratio: 16 / 9;
     min-height: 0;
@@ -1831,6 +1964,12 @@ body.gallery-lightbox-open {
   .rosas-inspired .detail-card .subtitle,
   .rosas-inspired #reception-card .subtitle {
     font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+
+  .rosas-inspired .detail-card-btn {
+    width: 100%;
+    min-height: 2.75rem;
   }
 
   .rosas-inspired .stay-card {
@@ -1844,6 +1983,70 @@ body.gallery-lightbox-open {
     aspect-ratio: 16 / 7;
   }
 
+  .rosas-inspired .moments-video {
+    width: 100%;
+    margin: 1.5rem auto 2rem;
+    padding: 0.3rem;
+  }
+
+  .rosas-inspired .gallery-mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .rosas-inspired .gallery-mosaic figure {
+    min-width: 0;
+    border-width: 3px;
+  }
+
+  .rosas-inspired .entourage-invitation-card,
+  .rosas-inspired .entourage-invitation-card img {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .rosas-inspired .rsvp-form,
+  .rosas-inspired .guestbook-form,
+  .rosas-inspired .seating-form,
+  .rosas-inspired .seating-result {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .rosas-inspired .rsvp-form {
+    padding: 1.25rem 1rem;
+  }
+
+  .rosas-inspired .rsvp-form input,
+  .rosas-inspired .rsvp-form select,
+  .rosas-inspired .rsvp-form textarea,
+  .rosas-inspired .guestbook-form input,
+  .rosas-inspired .guestbook-form textarea,
+  .rosas-inspired .seating-form input {
+    width: 100%;
+    min-width: 0;
+    font-size: 1rem;
+  }
+
+  .rosas-inspired .rsvp-form .btn,
+  .rosas-inspired .guestbook-form .btn,
+  .rosas-inspired .seating-form .btn {
+    width: 100%;
+    min-height: 2.85rem;
+  }
+
+  .rosas-inspired .rsvp-verified-guest,
+  .rosas-inspired .rsvp-guest-policy {
+    padding-inline: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .rosas-inspired .google-form-wrap,
+  .rosas-inspired .google-form-wrap iframe {
+    width: 100%;
+    max-width: 100%;
+  }
+
   .rosas-inspired .seating-form {
     grid-template-columns: 1fr;
   }
@@ -1851,6 +2054,28 @@ body.gallery-lightbox-open {
   .rosas-inspired .entourage-invitation-grid {
     grid-template-columns: 1fr;
     max-width: 32rem;
+  }
+
+  .rosas-inspired .registry-grid {
+    grid-template-columns: 1fr;
+    width: min(100%, 23rem);
+  }
+
+  .rosas-inspired .registry-card {
+    min-width: 0;
+  }
+
+  .rosas-inspired .registry-qr {
+    width: min(12rem, 76vw);
+  }
+
+  .rosas-inspired .site-footer {
+    padding-inline: 1rem;
+  }
+
+  .rosas-inspired .site-footer .hashtag {
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -1903,6 +2128,22 @@ body.gallery-lightbox-open {
   .rosas-inspired .countdown small {
     font-size: 0.48rem;
     letter-spacing: 0.1em;
+  }
+
+  .rosas-inspired .gallery-mosaic {
+    grid-template-columns: 1fr;
+  }
+
+  .rosas-inspired.section-page .container {
+    width: min(100% - 1.25rem, 42rem);
+  }
+
+  .rosas-inspired .rsvp-form {
+    padding: 1rem 0.8rem;
+  }
+
+  .rosas-inspired .site-footer .hashtag {
+    font-size: 0.72rem;
   }
 }
 

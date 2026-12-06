@@ -130,7 +130,7 @@
     const seats = Math.max(1, Number.parseInt(guest.seats, 10) || 1);
     const seatWord = seats === 1 ? "seat" : "seats";
     if (guestResult) {
-      guestResult.textContent = `Welcome, ${guest.name}. We have reserved ${seats} ${seatWord} for you.`;
+      guestResult.textContent = `Hello, ${guest.name}. We have reserved ${seats} ${seatWord} for you. We are excited to celebrate with you.`;
       guestResult.classList.add("is-found");
       guestResult.hidden = false;
     }
@@ -194,7 +194,7 @@
     } finally {
       if (button) {
         button.disabled = false;
-        button.textContent = "Check invitation";
+        button.textContent = "Verify RSVP";
       }
     }
   });

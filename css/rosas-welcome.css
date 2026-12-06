@@ -612,7 +612,7 @@ body.rosas-welcome-page {
   justify-self: center;
   margin: 0;
   opacity: 0.56;
-  width: clamp(15rem, 29vw, 23rem);
+  width: min(78%, 68vh, 34rem);
   aspect-ratio: 1;
   overflow: hidden;
   border: 1px solid rgba(227, 201, 141, 0.58);
@@ -803,8 +803,8 @@ body.rosas-welcome-page {
 
 @media (max-width: 520px) {
   .rosas-editorial-welcome__content {
-    width: min(86vw, 30rem);
-    padding-top: 6.5rem;
+    width: min(calc(100% - 2rem), 30rem);
+    padding: 5rem 0 2.25rem;
   }
 
   .rosas-editorial-welcome__title {
@@ -817,23 +817,37 @@ body.rosas-welcome-page {
   }
 
   .rosas-editorial-welcome__photo {
-    min-height: 21rem;
+    min-height: 19rem;
+    margin-inline: 0.75rem;
     border-radius: 0 5rem 0 0;
   }
 
   .rosas-editorial-welcome__monogram {
-    width: clamp(14rem, 68vw, 18rem);
+    width: min(78%, 68vw, 20rem);
   }
 
   .welcome-guest-lookup__controls {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.45rem;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .welcome-guest-lookup input,
+  .welcome-guest-lookup button {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    font-size: 1rem;
   }
 
   .welcome-guest-lookup button {
-    padding-inline: 0.7rem;
-    font-size: 0.62rem;
+    padding-inline: 1rem;
+    font-size: 0.7rem;
     white-space: nowrap;
+  }
+
+  .welcome-guest-result,
+  .welcome-guest-lookup__example {
+    overflow-wrap: anywhere;
   }
 }
 

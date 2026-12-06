@@ -735,7 +735,7 @@
         return;
       }
       result.innerHTML = `
-        <p class="seating-result-label">Welcome, ${escapeHtml(match.name)}</p>
+        <p class="seating-result-label">Hello, ${escapeHtml(match.name)}</p>
         <h3>${escapeHtml(match.table || "Table assignment pending")}</h3>
         ${match.note ? `<p>${escapeHtml(match.note)}</p>` : ""}`;
     });
@@ -857,9 +857,9 @@
         <h3>${reservedSeats} reserved ${seatWord}</h3>
         <p>We have reserved the number of seats shown for your invitation. Please confirm your attendance and list the companion names included in your allocation.</p>
         <div class="rsvp-guest-policy">
-          <p>Kindly respect the number of seats allotted in your invitation. We cannot accommodate additional guests or <strong>PLUS ONES</strong> beyond your allocation, as our staff will strictly follow the confirmed guest list.</p>
-          <p>As much as we love children, we kindly request that you refrain from bringing kids, as we wish to keep the celebration intimate and reserved for our immediate family and invited adult guests.</p>
-          <p>Thank you for your understanding and respect for our wishes. We truly appreciate it!</p>
+          <p>To keep our celebration intimate, we kindly ask that you honor the number of seats allotted in your invitation. We sincerely apologize, but we won't be able to accommodate additional guests or <strong>PLUS ONES</strong> beyond the indicated number.</p>
+          <p>As much as we love little ones, we kindly hope to keep this celebration an adults-only gathering, with the exception of immediate family. We hope for your understanding.</p>
+          <p>Thank you for being part of our special day. Your presence means so much to us, and we truly appreciate your consideration!</p>
         </div>`;
       summary.classList.add("is-found");
       summary.hidden = false;
