@@ -72,7 +72,9 @@
   function readVerifiedGuest() {
     try {
       const guest = JSON.parse(sessionStorage.getItem(verifiedGuestKey) || "null");
-      return guest?.name && Number(guest?.seats) > 0 ? guest : null;
+      return guest?.name && (guest.temporary === true || Number(guest?.seats) > 0)
+        ? guest
+        : null;
     } catch (_) {
       return null;
     }
@@ -84,6 +86,14 @@
     } catch (_) {
       /* Session storage may be unavailable in private contexts. */
     }
+  }
+
+  function formatDisplayName(value) {
+    return String(value || "")
+      .toLocaleLowerCase()
+      .replace(/(^|[\s'-])([a-z])/g, (_, separator, letter) =>
+        `${separator}${letter.toLocaleUpperCase()}`
+      );
   }
 
   function clearVerifiedGuest() {
@@ -127,11 +137,23 @@
   }
 
   function showVerifiedGuest(guest) {
+    if (guest.temporary === true) {
+      if (guestResult) {
+        guestResult.textContent =
+          "Guest view enabled. You may explore the invitation, but RSVP is unavailable for temporary access.";
+        guestResult.classList.add("is-found", "is-temporary");
+        guestResult.hidden = false;
+      }
+      if (enter) enter.hidden = false;
+      return;
+    }
+
     const seats = Math.max(1, Number.parseInt(guest.seats, 10) || 1);
     const seatWord = seats === 1 ? "seat" : "seats";
     if (guestResult) {
-      guestResult.textContent = `Hello, ${guest.name}. We have reserved ${seats} ${seatWord} for you. We are excited to celebrate with you.`;
+      guestResult.textContent = `Hello ${guest.name}, we have reserved ${seats} ${seatWord} for you. We are excited to celebrate this special day with you.`;
       guestResult.classList.add("is-found");
+      guestResult.classList.remove("is-temporary");
       guestResult.hidden = false;
     }
     if (enter) enter.hidden = false;
@@ -162,22 +184,37 @@
     }
     if (guestResult) guestResult.hidden = true;
 
+    if (["temporary", "temporary user"].includes(name.toLocaleLowerCase())) {
+      const guest = {
+        name: "Temporary Guest",
+        seats: 0,
+        temporary: true,
+        verifiedAt: new Date().toISOString(),
+      };
+      saveVerifiedGuest(guest);
+      showVerifiedGuest(guest);
+      if (button) {
+        button.disabled = false;
+        button.textContent = "Verify RSVP";
+      }
+      return;
+    }
+
     try {
       const response = await requestGuestAllocation(cfg.rsvpGuestLookup.url, name);
       if (!response?.found) {
         if (guestResult) {
-          guestResult.textContent =
-            response?.message ||
-            cfg.rsvpGuestLookup.notFound ||
-            "We could not find that invited name.";
+          guestResult.innerHTML =
+            'We could not find that name. Please check the spelling.<span class="welcome-guest-result__note">Note: If you are attending as a plus-one, you may use the &quot;temporary&quot; user option to access the page. Thank you!</span>';
           guestResult.classList.remove("is-found");
+          guestResult.classList.remove("is-temporary");
           guestResult.hidden = false;
         }
         return;
       }
 
       const guest = {
-        name: response.name || name,
+        name: formatDisplayName(response.name || name),
         seats: Math.max(1, Number.parseInt(response.seats, 10) || 1),
         verifiedAt: new Date().toISOString(),
       };
@@ -189,6 +226,7 @@
           cfg.rsvpGuestLookup.error ||
           "We could not check the guest list right now. Please try again.";
         guestResult.classList.remove("is-found");
+        guestResult.classList.remove("is-temporary");
         guestResult.hidden = false;
       }
     } finally {

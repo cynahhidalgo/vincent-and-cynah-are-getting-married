@@ -86,20 +86,12 @@ We're happy to share this special milestone with you, and it would mean so much 
       place: "Baguio City",
       title: "Our Story",
       text: "We first met in college. We were in the same school, sharing the same activities, research projects, competitions, and even final projects. Little did we know that all those moments together would eventually lead to something more.\n\nAs time went by, we discovered how much we had in common. Simple things became part of our everyday lives; eating out, having long conversations, going on motorcycle rides around Baguio, and simply enjoying each other's company.\n\nSomewhere along the way, those ordinary moments became something special. From endless talks and spontaneous adventures to the travels we planned and dreams we started building together, our friendship slowly blossomed into love.",
-      images: [
-        {
-          src: "images/sun-moon-lake-taiwan-2.webp",
-          alt: "Vincent and Cynah during their journey together",
-        },
-        {
-          src: "images/hero-sun-moon-lake-final.jpg",
-          alt: "Vincent and Cynah at Shuishe Pier",
-        },
-        {
-          src: "images/story-where-it-all-started.jpg",
-          alt: "A shared adventure at Sun Moon Lake",
-        },
-      ],
+      photoInterval: 700,
+      photoFade: 220,
+      images: Array.from({ length: 69 }, (_, index) => ({
+        src: `images/story-old-${String(index + 1).padStart(2, "0")}.jpg`,
+        alt: `Vincent and Cynah — Our Story photo ${index + 1}`,
+      })),
     },
     {
       era: "December 2025",
@@ -238,7 +230,7 @@ We're happy to share this special milestone with you, and it would mean so much 
   ],
 
   entourageInvitation: {
-    title: "Our Entourage",
+    title: "Details",
     intro:
       "View the formal invitation pages containing the complete list of our wedding entourage.",
     motifTitle: "Color Motif",
@@ -278,7 +270,7 @@ We're happy to share this special milestone with you, and it would mean so much 
     pageHistory: "0",
   },
   rsvpGuestLookup: {
-    url: "https://script.google.com/macros/s/AKfycbyXERXCvdGA7oM1PbZcBZjyh0197VT9iq6uiGYt3PX5pskHKzhAVWvVBx2C7RE-SrcO0g/exec",
+    url: "https://script.google.com/macros/s/AKfycbyiMs802_r8_64CLR0lVqTs83J8zQ9-YaNzitvCO33v0EHpSK6AHiuFqyPUO4euyma6RA/exec",
     notFound: "We could not find that invited name. Please check the spelling or contact Vincent and Cynah.",
     error: "We could not check the guest list right now. Please try again in a moment.",
   },

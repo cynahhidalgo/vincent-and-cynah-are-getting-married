@@ -9,7 +9,9 @@
   function readVerifiedGuest() {
     try {
       const guest = JSON.parse(sessionStorage.getItem(verifiedGuestKey) || "null");
-      return guest?.name && Number(guest?.seats) > 0 ? guest : null;
+      return guest?.name && (guest.temporary === true || Number(guest?.seats) > 0)
+        ? guest
+        : null;
     } catch (_) {
       return null;
     }
@@ -834,6 +836,36 @@
     const summary = document.getElementById("rsvp-verified-guest");
     if (!form || !guest) return;
 
+    if (guest.temporary === true) {
+      document.body.classList.add("temporary-guest");
+      form.hidden = false;
+      form.classList.add("is-temporary");
+      const nameField = form.elements.namedItem("name");
+      if (nameField) {
+        nameField.value = guest.name;
+        nameField.readOnly = true;
+      }
+      const submitButton = form.querySelector('[type="submit"]');
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "RSVP Not Available";
+      }
+      form.addEventListener("submit", (event) => event.preventDefault());
+      const googleFormWrap = document.getElementById("google-form-wrap");
+      if (googleFormWrap) googleFormWrap.hidden = true;
+      const setupMessage = document.getElementById("google-form-setup");
+      if (setupMessage) setupMessage.hidden = true;
+      if (summary) {
+        summary.innerHTML = `
+          <p class="seating-result-label">Guest View</p>
+          <h3>RSVP unavailable</h3>
+          <p class="temporary-guest-note">Temporary access is provided for viewing the invitation only. RSVP submissions are limited to invited guests whose names appear on the official guest list.</p>`;
+        summary.classList.add("is-found", "is-temporary");
+        summary.hidden = false;
+      }
+      return;
+    }
+
     const reservedSeats = Math.max(1, Number.parseInt(guest.seats, 10) || 1);
     const companionCount = Math.max(0, reservedSeats - 1);
     const seatWord = reservedSeats === 1 ? "seat" : "seats";
@@ -900,6 +932,9 @@
     const success = $("#rsvp-success");
     const verifiedGuest = $("#rsvp-verified-guest");
     if (!form) return;
+    if (readVerifiedGuest()?.temporary === true) {
+      return;
+    }
     const nameField =
       form.querySelector('[data-rsvp-field="name"]') || form.elements.namedItem("name");
     const submitButton = form.querySelector('[type="submit"]');
@@ -1515,7 +1550,6 @@
     ".guestbook-entry h3",
     ".registry-card h3",
     ".seating-result h3",
-    ".site-footer .hashtag",
     "#where-to-stay .section-title",
   ];
 
@@ -1531,7 +1565,6 @@
     ".guestbook-entry p",
     ".registry-card p",
     ".dress",
-    ".site-footer p",
     "#where-to-stay .section-sub",
   ];
 
@@ -1627,12 +1660,13 @@
 
   function boot() {
     const navigationEntry = performance.getEntriesByType?.("navigation")?.[0];
-    if (navigationEntry?.type === "reload") {
+    const verifiedGuest = readVerifiedGuest();
+    if (navigationEntry?.type === "reload" && verifiedGuest?.temporary !== true) {
       clearVerifiedGuest();
       window.location.replace("index.html");
       return;
     }
-    if (!readVerifiedGuest()) {
+    if (!verifiedGuest) {
       window.location.replace("index.html");
       return;
     }

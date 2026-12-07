@@ -446,6 +446,12 @@ body.rosas-welcome-page {
   color: rgba(227, 201, 141, 0.58);
 }
 
+.welcome-guest-lookup__example .welcome-guest-lookup__guest-view {
+  display: block;
+  margin-top: 0.25rem;
+  color: inherit;
+}
+
 .welcome-guest-lookup input {
   min-width: 0;
   padding: 0.72rem 0.7rem;
@@ -512,11 +518,37 @@ body.rosas-welcome-page {
   margin: 1rem 0 0;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.05rem;
+  white-space: pre-line;
   color: var(--editorial-gold);
 }
 
 .welcome-guest-result.is-found {
   color: var(--editorial-ivory);
+}
+
+.welcome-guest-result.is-found:not(.is-temporary) {
+  padding: 0.8rem clamp(0.8rem, 3vw, 1.35rem);
+  color: var(--editorial-gold);
+  background:
+    linear-gradient(90deg, transparent, rgba(84, 27, 42, 0.28), transparent);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: normal;
+  text-shadow: none;
+}
+
+.welcome-guest-result.is-temporary {
+  font-style: italic;
+}
+
+.welcome-guest-result__note {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.95em;
+  font-style: italic;
+  opacity: 0.58;
 }
 
 .rosas-editorial-welcome__button {
@@ -722,7 +754,7 @@ body.rosas-welcome-page {
     transform: translate3d(0, 0, 0) rotate(-0.4deg) scale(1);
   }
   50% {
-    transform: translate3d(0.35rem, -0.7rem, 0) rotate(0.5deg) scale(1.02);
+    transform: translate3d(0.8%, -2%, 0) rotate(0.5deg) scale(1.02);
   }
 }
 
@@ -792,6 +824,10 @@ body.rosas-welcome-page {
     background-position: center;
   }
 
+  .rosas-editorial-welcome__monogram {
+    width: min(72%, 50vmin, 24rem);
+  }
+
   .rosas-editorial-welcome__floral {
     left: -8rem;
     bottom: auto;
@@ -802,6 +838,16 @@ body.rosas-welcome-page {
 }
 
 @media (max-width: 520px) {
+  body.rosas-welcome-page {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .rosas-editorial-welcome {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
   .rosas-editorial-welcome__content {
     width: min(calc(100% - 2rem), 30rem);
     padding: 5rem 0 2.25rem;
@@ -823,7 +869,7 @@ body.rosas-welcome-page {
   }
 
   .rosas-editorial-welcome__monogram {
-    width: min(78%, 68vw, 20rem);
+    width: min(76%, 66vmin, 18rem);
   }
 
   .welcome-guest-lookup__controls {
@@ -847,7 +893,28 @@ body.rosas-welcome-page {
 
   .welcome-guest-result,
   .welcome-guest-lookup__example {
+    max-width: 100%;
     overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 360px) {
+  .rosas-editorial-welcome__content {
+    width: calc(100% - 1.25rem);
+    padding-top: 4.5rem;
+  }
+
+  .rosas-editorial-welcome__title {
+    font-size: clamp(2.45rem, 13vw, 3.2rem);
+  }
+
+  .rosas-editorial-welcome__photo {
+    min-height: 17rem;
+    margin-inline: 0.5rem;
+  }
+
+  .welcome-guest-result.is-found:not(.is-temporary) {
+    padding-inline: 0.55rem;
   }
 }
 
