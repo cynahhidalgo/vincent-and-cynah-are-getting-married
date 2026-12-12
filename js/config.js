@@ -237,19 +237,19 @@ We're happy to share this special milestone with you, and it would mean so much 
     motif: [],
     images: [
       {
-        src: "images/entourage-page-1.jpg?v=3",
+        src: "images/entourage-page-1.jpg?v=4",
         alt: "Formal invitation entourage page 1",
       },
       {
-        src: "images/entourage-page-2.jpg?v=3",
+        src: "images/entourage-page-2.jpg?v=4",
         alt: "Formal invitation entourage page 2",
       },
       {
-        src: "images/entourage-page-3.jpg?v=3",
+        src: "images/entourage-page-3.jpg?v=4",
         alt: "Formal invitation entourage page 3",
       },
       {
-        src: "images/entourage-page-4.jpg?v=3",
+        src: "images/entourage-page-4.jpg?v=4",
         alt: "Formal invitation entourage page 4",
       },
     ],
