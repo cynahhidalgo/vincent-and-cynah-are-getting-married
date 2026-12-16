@@ -887,7 +887,7 @@
       summary.innerHTML = `
         <p class="seating-result-label">Hello, ${escapeHtml(guest.name)}</p>
         <h3>${reservedSeats} reserved ${seatWord}</h3>
-        <p>We have reserved the number of seats shown for your invitation. Please confirm your attendance and list the companion names included in your allocation.</p>
+        <p>We have reserved the number of seats shown for your invitation. Please confirm your attendance and list the names of all companions, including kids, included in your allocation.</p>
         <div class="rsvp-guest-policy">
           <p>To keep our celebration intimate, we kindly ask that you honor the number of seats allotted in your invitation. We sincerely apologize, but we won't be able to accommodate additional guests or <strong>PLUS ONES</strong> beyond the indicated number.</p>
           <p>As much as we love little ones, we kindly hope to keep this celebration an adults-only gathering, with the exception of immediate family. We hope for your understanding.</p>
