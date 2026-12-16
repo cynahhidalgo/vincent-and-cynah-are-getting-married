@@ -82,7 +82,7 @@ We're happy to share this special milestone with you, and it would mean so much 
 
   storyTimeline: [
     {
-      era: "May 2019",
+      era: "July 2019",
       place: "Baguio City",
       title: "Our Story",
       text: "We first met in college. We were in the same school, sharing the same activities, research projects, competitions, and even final projects. Little did we know that all those moments together would eventually lead to something more.\n\nAs time went by, we discovered how much we had in common. Simple things became part of our everyday lives; eating out, having long conversations, going on motorcycle rides around Baguio, and simply enjoying each other's company.\n\nSomewhere along the way, those ordinary moments became something special. From endless talks and spontaneous adventures to the travels we planned and dreams we started building together, our friendship slowly blossomed into love.",
